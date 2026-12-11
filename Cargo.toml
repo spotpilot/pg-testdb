@@ -1,0 +1,27 @@
+[package]
+name = "pg-testdb"
+version = "0.1.0"
+description = "Throwaway PostgreSQL databases for tests, in a cluster of the test process's own"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/spotpilot/pg-testdb"
+documentation = "https://docs.rs/pg-testdb"
+readme = "README.md"
+keywords = ["postgresql", "postgres", "testing", "database", "tokio"]
+categories = ["development-tools::testing", "database"]
+include = ["/src", "/README.md", "/LICENSE-*", "/CHANGELOG.md"]
+
+[dependencies]
+anyhow = "1"
+libc = "0.2"
+tempfile = "3.20"
+tokio = { version = "1", features = ["process", "rt", "sync", "time"] }
+tokio-postgres = "0.7"
+urlencoding = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros"] }
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "aarch64-apple-darwin"]
